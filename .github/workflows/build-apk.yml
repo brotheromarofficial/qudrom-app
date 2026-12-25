@@ -1,0 +1,64 @@
+name: Build QUDROM APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check setup files
+        run: |
+          node -e '
+          const fs = require("fs");
+          const read = f => JSON.parse(fs.readFileSync(f, "utf8"));
+          const p = read("package.json"), c = read("capacitor.config.json");
+          const deps = {...p.dependencies, ...p.devDependencies};
+          for (const n of ["core", "cli", "android"])
+            if (deps["@capacitor/" + n] !== "8.0.0") throw new Error("Check @capacitor/" + n);
+          if (c.webDir !== "www" || c.appId !== "com.qudrom.app")
+            throw new Error("Check capacitor.config.json");
+          '
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Copy web files
+        run: |
+          mkdir -p www
+          cp index.html style.css app.js cloud.js www/
+
+      - name: Create and sync Android project
+        run: |
+          [ -d android ] || npx cap add android
+          npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: qudrom-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
