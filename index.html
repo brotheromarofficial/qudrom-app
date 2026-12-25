@@ -6,6 +6,14 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>QUDROM APP</title>
 <link rel="stylesheet" href="style.css">
+<style>
+#admin input,#admin select,#admin textarea{display:block;width:100%;margin:6px 0 12px;font:inherit;padding:8px;border:1px solid var(--blue);border-radius:8px}
+#admin input[type=checkbox]{display:inline;width:auto;margin-inline-end:8px}
+#admin button,footer a{min-height:44px;margin:4px 0;background:var(--blue);color:#fff}
+footer{text-align:center;padding:24px}
+footer a{padding:10px 20px;border-radius:8px;text-decoration:none}
+.text{white-space:pre-wrap}
+</style>
 </head>
 <body>
 <header>
@@ -43,9 +51,37 @@
   <section id="category" hidden>
     <a href="#" data-t="back"></a>
     <h2 id="catTitle"></h2>
-    <p data-t="empty"></p>
+    <p id="empty" data-t="empty"></p>
+    <div id="items"></div>
+  </section>
+  <section id="admin" hidden>
+    <a href="#" data-t="back"></a>
+    <h2 data-t="admin"></h2>
+    <p id="msg" role="status"></p>
+    <form id="login" class="box">
+      <label><span data-t="email"></span><input id="email" type="email" dir="ltr" required autocomplete="username"></label>
+      <label><span data-t="password"></span><input id="password" type="password" dir="ltr" required autocomplete="current-password"></label>
+      <button data-t="signin"></button>
+    </form>
+    <div id="dash" hidden>
+      <button id="logout" data-t="signout"></button>
+      <form id="editor" class="box">
+        <label><span data-t="category"></span><select id="fCat"></select></label>
+        <label>Kichwa (Kiswahili)<input id="fSw" required maxlength="200"></label>
+        <label>Title (English)<input id="fEn" maxlength="200"></label>
+        <label>العنوان (العربية)<input id="fAr" dir="rtl" maxlength="200"></label>
+        <label><span data-t="yt"></span><input id="fLink" dir="ltr" type="url"></label>
+        <label><span data-t="body"></span><textarea id="fText" rows="5" dir="auto" maxlength="50000"></textarea></label>
+        <label><input id="fPub" type="checkbox"><span data-t="published"></span></label>
+        <button data-t="save"></button>
+        <button type="reset" data-t="clear"></button>
+      </form>
+      <div id="list"></div>
+    </div>
   </section>
 </main>
+<footer><a href="#admin" data-t="admin"></a></footer>
 <script src="app.js"></script>
+<script type="module" src="cloud.js"></script>
 </body>
 </html>
