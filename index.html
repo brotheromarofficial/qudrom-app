@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="sw" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>QUDROM APP</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button id="menuBtn" aria-label="Menu">☰</button>
+  <strong>QUDROM</strong>
+  <select id="lang" aria-label="Language">
+    <option value="sw">Kiswahili</option>
+    <option value="en">English</option>
+    <option value="ar">العربية</option>
+  </select>
+</header>
+<div id="shade" hidden></div>
+<nav id="menu" hidden></nav>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <p class="bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <h1 data-t="welcome"></h1>
+      <p data-t="tagline"></p>
+    </div>
+    <h2 data-t="categories"></h2>
+    <div id="cards"></div>
+    <h2 data-t="featured"></h2>
+    <div id="videos"></div>
+    <div class="box">
+      <label for="link" data-t="test"></label>
+      <input id="link" type="url" dir="ltr" placeholder="https://youtu.be/...">
+      <button id="play" data-t="play"></button>
+      <p id="error" role="alert"></p>
+      <div id="player"></div>
+    </div>
+  </section>
+
+  <section id="category" hidden>
+    <a href="#" data-t="back"></a>
+    <h2 id="catTitle"></h2>
+    <p data-t="empty"></p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
